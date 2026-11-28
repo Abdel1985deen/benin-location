@@ -206,7 +206,7 @@ export default function PropertyDetail() {
               )}
               {!listing.sale && listing.status === 'approved' ? (
                 <>
-                  <Link to={`/contrat/${listing.id}`} className="btn btn-accent btn-block"><FileSignature size={17} /> Remplir le contrat en ligne</Link>
+                  <Link to={listing.type === 'Terrain' ? `/offre/${listing.id}` : `/contrat/${listing.id}`} className="btn btn-accent btn-block"><FileSignature size={17} /> {listing.type === 'Terrain' ? 'Faire une offre' : 'Remplir le contrat en ligne'}</Link>
                   <button className="btn btn-outline btn-block tx-start" onClick={beginTransaction}>
                     <ShieldCheck size={17} /> Démarrer la transaction (démo)
                   </button>

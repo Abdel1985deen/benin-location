@@ -17,6 +17,8 @@ import OwnerDashboard from './pages/OwnerDashboard'
 import AgencyDashboard from './pages/AgencyDashboard'
 import Publish from './pages/Publish'
 import Contract from './pages/Contract'
+import OffreTerrain from './pages/OffreTerrain'
+import VenteTerrainForm from './components/VenteTerrainForm'
 import Moving from './pages/Moving'
 import Messages from './pages/Messages'
 import Transactions from './pages/Transactions'
@@ -108,6 +110,8 @@ export default function App() {
           <Route path="/publier" element={<Publish />} />
           <Route path="/devenir-proprietaire" element={<OwnerLanding />} />
           <Route path="/contrat/:id" element={<Contract />} />
+          <Route path="/offre/:id" element={<OffreTerrain />} />
+          <Route path="/vendre-terrain" element={<div className="page"><div className="container"><VenteTerrainForm /></div></div>} />
           <Route path="/contrat-signe/:contractId" element={<ContractView />} />
           <Route path="/demenagement/:contractId" element={<Moving />} />
           <Route path="/messages" element={<Messages />} />
