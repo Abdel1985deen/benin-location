@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowRight, Bell, Building2, ChevronDown, Crosshair, Heart, LayoutDashboard, LogOut, Menu,
@@ -50,6 +50,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
           <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
             <NavLink to="/annonces" onClick={() => setMenuOpen(false)}>Annonces</NavLink>
             <NavLink to="/terrains" onClick={() => setMenuOpen(false)}>Terrains à acheter</NavLink>
+<NavLink to="/agent" onClick={() => setMenuOpen(false)}>Devenir agent</NavLink>
             <NavLink to="/annonces?map=1" onClick={() => setMenuOpen(false)}>Carte</NavLink>
             <NavLink to="/#fonctionnement" onClick={() => setMenuOpen(false)}>Comment ça marche</NavLink>
             <NavLink to="/devenir-proprietaire" onClick={() => setMenuOpen(false)}>Propriétaires</NavLink>
@@ -162,6 +163,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
             <Link to="/annonces"><Search size={14} /> Toutes les annonces</Link>
             <Link to="/annonces?map=1"><Building2 size={14} /> Carte des biens</Link>
             <Link to="/terrains">Terrains à acheter</Link>
+<Link to="/agent">Devenir agent</Link>
             <Link to="/devenir-proprietaire">Publier une annonce</Link>
           </div>
           <div className="footer-col">

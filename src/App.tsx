@@ -1,3 +1,6 @@
+﻿import VisitRequest from './pages/VisitRequest'
+import AgentSpace from './pages/AgentSpace'
+import AgentValidation from './pages/AgentValidation'
 import { useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import {
@@ -113,6 +116,9 @@ export default function App() {
           <Route path="/messages" element={<Messages />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/admin" element={<Admin />} />
+<Route path="/agent" element={<AgentSpace />} />
+<Route path="/agent-validation" element={<AgentValidation />} />
+<Route path="/visiter" element={<VisitRequest />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
