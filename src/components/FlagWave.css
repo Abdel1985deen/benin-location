@@ -1,0 +1,26 @@
+﻿.flag-wave {
+  position: relative;
+  margin: 0 auto;
+  padding-left: 6px;
+  border-left: 5px solid #5b4a3a;
+  box-sizing: content-box;
+}
+.flag-wave span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  animation: wave var(--speed) ease-in-out infinite;
+}
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(calc(var(--amp) * var(--k) * -1));
+    filter: brightness(1.1);
+  }
+  50% {
+    transform: translateY(calc(var(--amp) * var(--k)));
+    filter: brightness(0.82);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flag-wave span { animation: none; }
+}

@@ -1,3 +1,4 @@
+﻿import FlagWave from "../components/FlagWave";
 import type { CSSProperties } from 'react'
 import { ArrowRight, FileSignature, MapPin, ShieldCheck } from 'lucide-react'
 import { BENIN_CITIES, BENIN_PATH, BENIN_VIEWBOX } from '../lib/beninOutline'
@@ -89,11 +90,7 @@ export default function Entry({ onEnter }: Props) {
   return (
     <div className="entry">
       <header className="entry-header">
-        <div className="entry-flag" role="img" aria-label="Drapeau du Bénin">
-          <span className="entry-flag-green" />
-          <span className="entry-flag-yellow" />
-          <span className="entry-flag-red" />
-        </div>
+        <FlagWave width={130} height={80} amplitude={14} />
         <span className="entry-brand">ALLOCA BENIN IMMO</span>
       </header>
 
