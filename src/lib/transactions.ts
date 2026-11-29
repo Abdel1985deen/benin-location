@@ -14,7 +14,7 @@ export const FEE_RULES = {
 
 export const TRANSACTION_STEPS: { status: TransactionStatus; label: string; hint: string }[] = [
   { status: 'request', label: 'Demande', hint: 'Le client envoie sa demande au propriétaire ou à l’agence.' },
-  { status: 'advance_paid', label: 'Avance de 3 mois payée', hint: 'Le client simule le paiement de l’avance de garantie.' },
+  { status: 'advance_paid', label: 'Avance de 2 mois payée', hint: 'Le client simule le paiement de l’avance de garantie.' },
   { status: 'confirmed', label: 'Confirmation', hint: 'Le propriétaire ou l’agence confirme la transaction.' },
   { status: 'rent_paid', label: 'Loyer payé', hint: 'Le client simule le paiement du premier loyer.' },
   { status: 'receipt_generated', label: 'Reçu généré', hint: 'Le reçu de la transaction est disponible.' },
@@ -22,7 +22,7 @@ export const TRANSACTION_STEPS: { status: TransactionStatus; label: string; hint
 
 export const STATUS_LABELS: Record<TransactionStatus, string> = {
   request: 'Demande envoyée',
-  advance_paid: 'Avance de 3 mois payée',
+  advance_paid: 'Avance de 2 mois payée',
   confirmed: 'Confirmée',
   rent_paid: 'Loyer payé',
   receipt_generated: 'Reçu généré',

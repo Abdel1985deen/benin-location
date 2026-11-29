@@ -93,7 +93,7 @@ export default function Lands() {
           {[
             { icon: ShieldCheck, title: 'Papiers vérifiés', text: 'Titres fonciers et documents contrôlés avant mise en ligne.' },
             { icon: Crosshair, title: 'Emplacement clair', text: 'Coordonnées GPS et ville renseignées pour chaque parcelle.' },
-            { icon: FileSignature, title: 'Garantie 3 mois', text: `Une avance de ${GUARANTEE_MONTHS} mois est affichée sur chaque annonce.` },
+            { icon: FileSignature, title: 'Garantie 2 mois', text: `Une avance de ${GUARANTEE_MONTHS} mois est affichée sur chaque annonce.` },
             { icon: ArrowRight, title: 'Accompagnement', text: "L'équipe ALLOCA BENIN vous suit jusqu'à la finalisation." },
           ].map((b) => <div key={b.title}><span><b.icon size={22} /></span><h3>{b.title}</h3><p>{b.text}</p></div>)}
         </div>

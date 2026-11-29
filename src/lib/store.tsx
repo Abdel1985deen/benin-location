@@ -27,7 +27,7 @@ function demoTxn(
   const order: TransactionStatus[] = ['request', 'advance_paid', 'confirmed', 'rent_paid', 'receipt_generated']
   const done = order.slice(0, order.indexOf(status) + 1)
   return {
-    id, listingId, clientId, ownerId, agencyId: 'u-agency', rent, monthsAdvance: 3,
+    id, listingId, clientId, ownerId, agencyId: 'u-agency', rent, monthsAdvance: 2,
     status, createdAt: daysAgo(ageDays), updatedAt: daysAgo(Math.max(0, ageDays - done.length)),
     receiptNumber,
     events: done.map((step, i) => ({
@@ -561,7 +561,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const agency = state.users.find((u) => u.role === 'agency')
       const transaction: Transaction = {
         id: uid('t'), listingId, clientId: currentUser.id, ownerId: listing.ownerId,
-        agencyId: agency?.id, rent: listing.price, monthsAdvance: 3,
+        agencyId: agency?.id, rent: listing.price, monthsAdvance: 2,
         status: 'request', createdAt: now, updatedAt: now,
         events: [{ status: 'request', label: STATUS_LABELS.request, by: currentUser.id, at: now }],
       }

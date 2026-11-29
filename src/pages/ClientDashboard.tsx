@@ -105,7 +105,7 @@ export default function ClientDashboard() {
 
       <section id="transactions" className="dash-section">
         <div className="dash-section-head">
-          <div><h2>Suivi des transactions</h2><p>Demande, avance de 3 mois, confirmation, loyer et reçu — simulation sans paiement réel.</p></div>
+          <div><h2>Suivi des transactions</h2><p>Demande, avance de 2 mois, confirmation, loyer et reçu — simulation sans paiement réel.</p></div>
           <Link to="/transactions" className="btn btn-outline btn-sm"><Receipt size={15} /> Ouvrir le suivi</Link>
         </div>
         <div className="dash-stats compact-stats">

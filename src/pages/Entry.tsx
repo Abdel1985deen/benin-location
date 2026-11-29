@@ -84,7 +84,7 @@ export default function Entry({ onEnter }: Props) {
   const noms = BENIN_CITIES.map((v) => v.name)
   const marque = 'Altechinnov'
   const avant = 'Powered by '
-  const apres = ', ALAO ABDEL HAFIZI CHAMSON DEEN'
+  const apres = ', SHAMS\'CONCEPT 2026'
 
   return (
     <div className="entry">

@@ -210,7 +210,7 @@ export default function PropertyDetail() {
                   <button className="btn btn-outline btn-block tx-start" onClick={beginTransaction}>
                     <ShieldCheck size={17} /> Démarrer la transaction (démo)
                   </button>
-                  <p className="form-note">Parcours simulé : demande, avance de 3 mois, confirmation, loyer et reçu. Aucun paiement réel.</p>
+                  <p className="form-note">Parcours simulé : demande, avance de 2 mois, confirmation, loyer et reçu. Aucun paiement réel.</p>
                 </>
               ) : !listing.sale && listing.status === 'reserved' ? (
                 <div className="info-box"><ShieldCheck size={17} /> Ce bien est actuellement réservé.</div>

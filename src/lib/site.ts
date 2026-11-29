@@ -3,7 +3,7 @@ export const SITE_NAME = 'ALLOCA BENIN'
 export const SITE_TAGLINE = 'Louer partout au Bénin facilement et rapidement via votre position'
 
 /** Garantie affichée sur chaque annonce. */
-export const GUARANTEE_MONTHS = 3
+export const GUARANTEE_MONTHS = 2
 
 export const SUPPORT_EMAIL = 'contact@allocabenin.bj'
 export const SUPPORT_WHATSAPP = 'https://wa.me/22967698516'

@@ -118,7 +118,7 @@ export default function Home() {
                     Logement meublé uniquement
                   </label>
                 ) : <span />}
-                <span>Garantie : avance de 3 mois affichée sur chaque annonce</span>
+                <span>Garantie : avance de 2 mois affichée sur chaque annonce</span>
               </div>
             </form>
 
@@ -149,7 +149,7 @@ export default function Home() {
             </div>
             <div className="floating-card float-verified">
               <span className="float-icon green"><BadgeCheck size={20} /></span>
-              <div><strong>Annonce vérifiée</strong><small>Garantie : 3 mois d'avance</small></div>
+              <div><strong>Annonce vérifiée</strong><small>Garantie : 2 mois d'avance</small></div>
             </div>
             <div className="floating-card float-price">
               <small>Loyer mensuel moyen</small>

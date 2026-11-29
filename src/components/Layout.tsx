@@ -155,7 +155,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
           <div className="footer-brand">
             <Logo light />
             <p>{SITE_TAGLINE}. Annonces vérifiées, terrains à acheter et accompagnement jusqu'aux clés.</p>
-            <div className="footer-trust"><ShieldCheck size={16} /> Garantie : avance de 3 mois sur chaque annonce</div>
+            <div className="footer-trust"><ShieldCheck size={16} /> Garantie : avance de 2 mois sur chaque annonce</div>
           </div>
           <div className="footer-col">
             <h4>Explorer</h4>
