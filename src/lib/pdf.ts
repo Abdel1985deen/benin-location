@@ -15,9 +15,14 @@ export type Contrat = {
   jour_paiement: number;
   date_debut: string;
   paiement_ref: string | null;
+  garantie_mois: number;
+  garantie_fcfa: number;
+  commission_agence_fcfa: number;
+  montant_paye_fcfa: number;
+  recu_numero: string | null;
 };
 
-const fcfa = (n: number) => Math.round(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " FCFA";
+const fcfa = (n: number) => Math.round(Number(n)).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " FCFA";
 const dateFr = (d: Date) => d.toLocaleDateString("fr-FR");
 const NOTE = "Document genere automatiquement par la plateforme ALLOCA BENIN IMMO. Modele a faire valider avant tout usage officiel.";
 
@@ -73,6 +78,8 @@ export function contratPdf(c: Contrat) {
     vente
       ? "Prix convenu : " + fcfa(c.loyer_fcfa) + "."
       : "Loyer mensuel : " + fcfa(c.loyer_fcfa) + ", payable le " + c.jour_paiement + " de chaque mois pendant " + c.duree_mois + " mois, a compter du " + dateFr(new Date(c.date_debut + "T00:00:00")) + ".",
+    vente ? "" : "Garantie de " + c.garantie_mois + " mois de loyer : " + fcfa(c.garantie_fcfa) + ", versee a la signature.",
+    vente ? "" : "Sur cette garantie, l'agence percoit une commission de 50 % d'un mois de loyer : " + fcfa(c.commission_agence_fcfa) + ".",
     vente ? "" : "Impot estime (" + c.impot_taux + " %, estimation a confirmer) : " + fcfa(c.impot_fcfa) + " par mois, preleve pour le Tresor public.",
     "Reference de paiement : " + (c.paiement_ref ?? "-"),
     "Le client et le proprietaire s'engagent a respecter les conditions convenues sur la plateforme.",
@@ -95,4 +102,24 @@ export function calendrierPdf(c: Contrat) {
   lignes.push(NOTE);
   ecrire(doc, lignes);
   doc.save("calendrier-paiements.pdf");
+}
+
+export function recuPdf(c: Contrat) {
+  const doc = new jsPDF();
+  entete(doc, "Recu de paiement");
+  const vente = c.type === "terrain";
+  ecrire(doc, [
+    "Recu numero : " + (c.recu_numero ?? "-"),
+    "Date : " + dateFr(new Date(c.date_debut + "T00:00:00")),
+    ...parties(c),
+    vente
+      ? "Prix du terrain paye : " + fcfa(c.montant_paye_fcfa)
+      : "Garantie de " + c.garantie_mois + " mois de loyer (" + fcfa(c.loyer_fcfa) + " x " + c.garantie_mois + ") : " + fcfa(c.garantie_fcfa),
+    vente ? "" : "Dont commission de l'agence (50 % d'un mois de loyer) : " + fcfa(c.commission_agence_fcfa),
+    vente ? "" : "Reste de la garantie : " + fcfa(c.garantie_fcfa - c.commission_agence_fcfa),
+    "TOTAL PAYE : " + fcfa(c.montant_paye_fcfa),
+    "Mode de paiement : paiement simule (reference " + (c.paiement_ref ?? "-") + ")",
+    NOTE,
+  ].filter((l) => l !== ""));
+  doc.save("recu-paiement.pdf");
 }
