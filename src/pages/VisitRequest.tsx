@@ -1,10 +1,11 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 
 type Bien = { id: string; titre: string; type: string; prix: number; statut: string; zones: { nom: string } | null };
 type Visite = {
   id: string;
+  bien_id: string;
   mode: string;
   statut: string;
   rendez_vous_le: string | null;
@@ -13,6 +14,7 @@ type Visite = {
   issue: string | null;
   biens: { titre: string } | null;
 };
+type Reservation = { id: string; statut: string; expire_le: string; biens: { titre: string } | null };
 
 const LIBELLE: Record<string, string> = {
   demandee: "En attente d’un agent",
@@ -27,20 +29,39 @@ const box: React.CSSProperties = { maxWidth: 640, margin: "24px auto", padding: 
 const champ: React.CSSProperties = { padding: 10, fontSize: 16, width: "100%", boxSizing: "border-box" };
 const carte: React.CSSProperties = { border: "1px solid #ccc", padding: 10, borderRadius: 8, display: "grid", gap: 6 };
 
-function Decision({ id, issue, onDone }: { id: string; issue: string | null; onDone: () => void }) {
+function reste(ms: number) {
+  if (ms <= 0) return "expirée";
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  const s = Math.floor((ms % 60000) / 1000);
+  return h + " h " + m + " min " + s + " s";
+}
+
+function Decision({ visite, onDone }: { visite: Visite; onDone: () => void }) {
   const [msg, setMsg] = useState("");
+  const [occupe, setOccupe] = useState(false);
 
   async function refuser() {
-    const { error } = await supabase.rpc("refuser_bien", { p_visite: id });
+    const { error } = await supabase.rpc("refuser_bien", { p_visite: visite.id });
     if (error) return setMsg(error.message);
     setMsg("");
     onDone();
   }
 
-  if (issue === "refuse") return <span>Vous avez décliné ce bien. Il reste disponible pour d’autres clients.</span>;
+  async function reserver() {
+    setOccupe(true);
+    const { error } = await supabase.rpc("reserver_bien", { p_bien: visite.bien_id, p_visite: visite.id });
+    setOccupe(false);
+    if (error) return setMsg(error.message);
+    setMsg("");
+    onDone();
+  }
+
+  if (visite.issue === "refuse") return <span>Vous avez décliné ce bien. Il reste disponible pour d’autres clients.</span>;
+  if (visite.issue === "prend") return <span>Bien réservé : voyez « Mes réservations » ci-dessus.</span>;
   return (
     <div style={{ display: "grid", gap: 6 }}>
-      <button disabled>Réserver ce bien (bientôt)</button>
+      <button disabled={occupe} onClick={reserver}>{occupe ? "Réservation…" : "Réserver ce bien (48 h)"}</button>
       <button onClick={refuser}>Je ne prends pas ce bien</button>
       {msg && <span>{msg}</span>}
     </div>
@@ -54,9 +75,11 @@ export default function VisitRequest() {
   const [mdp, setMdp] = useState("");
   const [biens, setBiens] = useState<Bien[]>([]);
   const [visites, setVisites] = useState<Visite[]>([]);
+  const [reservations, setReservations] = useState<Reservation[]>([]);
   const [rdv, setRdv] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState("");
   const [occupe, setOccupe] = useState(false);
+  const [maintenant, setMaintenant] = useState(Date.now());
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -64,26 +87,41 @@ export default function VisitRequest() {
       setPret(true);
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => sub.subscription.unsubscribe();
+    const t = setInterval(() => setMaintenant(Date.now()), 1000);
+    return () => {
+      sub.subscription.unsubscribe();
+      clearInterval(t);
+    };
   }, []);
 
   const uid = session?.user.id;
 
   async function charger() {
+    await supabase.rpc("liberer_reservations_expirees");
     const b = await supabase
       .from("biens")
       .select("id, titre, type, prix, statut, zones(nom)")
       .eq("statut", "disponible")
       .order("created_at", { ascending: false });
     if (b.error) setMsg("Biens : " + b.error.message);
-    else setBiens((b.data as unknown as Bien[]) ?? []);
+    else {
+      setBiens((b.data as unknown as Bien[]) ?? []);
+      setMsg("");
+    }
     if (uid) {
       const v = await supabase
         .from("visites")
-        .select("id, mode, statut, rendez_vous_le, distance_km, frais_fcfa, issue, biens(titre)")
+        .select("id, bien_id, mode, statut, rendez_vous_le, distance_km, frais_fcfa, issue, biens(titre)")
         .eq("client_id", uid)
         .order("created_at", { ascending: false });
       if (!v.error) setVisites((v.data as unknown as Visite[]) ?? []);
+      const r = await supabase
+        .from("reservations")
+        .select("id, statut, expire_le, biens(titre)")
+        .eq("client_id", uid)
+        .order("created_at", { ascending: false })
+        .limit(10);
+      if (!r.error) setReservations((r.data as unknown as Reservation[]) ?? []);
     }
   }
 
@@ -159,6 +197,26 @@ export default function VisitRequest() {
         <button onClick={() => supabase.auth.signOut()}>Se déconnecter</button>
       </p>
 
+      <h2>Mes réservations</h2>
+      {reservations.length === 0 && <p>Aucune réservation.</p>}
+      {reservations.map((r) => {
+        const fin = new Date(r.expire_le).getTime();
+        const active = r.statut === "active" && fin > maintenant;
+        return (
+          <div key={r.id} style={carte}>
+            <strong>{r.biens?.titre}</strong>
+            {active ? (
+              <>
+                <span>Temps restant pour finaliser : {reste(fin - maintenant)}</span>
+                <button disabled>Payer (bientôt)</button>
+              </>
+            ) : (
+              <span>{r.statut === "payee" ? "Payée." : "Réservation expirée : le bien est de nouveau disponible."}</span>
+            )}
+          </div>
+        );
+      })}
+
       <h2>Biens disponibles</h2>
       {biens.length === 0 && <p>Aucun bien disponible pour le moment.</p>}
       {biens.map((b) => (
@@ -189,7 +247,7 @@ export default function VisitRequest() {
               Facture : {Number(v.frais_fcfa).toLocaleString("fr-FR")} FCFA ({v.distance_km} km)
             </span>
           )}
-          {v.statut === "terminee" && <Decision id={v.id} issue={v.issue} onDone={charger} />}
+          {v.statut === "terminee" && <Decision visite={v} onDone={charger} />}
         </div>
       ))}
       {msg && <p>{msg}</p>}
