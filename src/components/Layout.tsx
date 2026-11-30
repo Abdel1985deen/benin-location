@@ -51,6 +51,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
             <NavLink to="/annonces" onClick={() => setMenuOpen(false)}>Annonces</NavLink>
             <NavLink to="/terrains" onClick={() => setMenuOpen(false)}>Terrains à acheter</NavLink>
 <NavLink to="/agent" onClick={() => setMenuOpen(false)}>Devenir agent</NavLink>
+<NavLink to="/visiter" onClick={() => setMenuOpen(false)}>Visiter un bien</NavLink>
             <NavLink to="/annonces?map=1" onClick={() => setMenuOpen(false)}>Carte</NavLink>
             <NavLink to="/#fonctionnement" onClick={() => setMenuOpen(false)}>Comment ça marche</NavLink>
             <NavLink to="/devenir-proprietaire" onClick={() => setMenuOpen(false)}>Propriétaires</NavLink>
@@ -164,6 +165,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
             <Link to="/annonces?map=1"><Building2 size={14} /> Carte des biens</Link>
             <Link to="/terrains">Terrains à acheter</Link>
 <Link to="/agent">Devenir agent</Link>
+<Link to="/visiter">Visiter un bien</Link>
             <Link to="/devenir-proprietaire">Publier une annonce</Link>
           </div>
           <div className="footer-col">
