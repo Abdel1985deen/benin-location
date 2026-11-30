@@ -1,3 +1,4 @@
+import Notifications from './pages/Notifications'
 ﻿import VisitRequest from './pages/VisitRequest'
 import AgentSpace from './pages/AgentSpace'
 import AgentValidation from './pages/AgentValidation'
@@ -119,6 +120,7 @@ export default function App() {
 <Route path="/agent" element={<AgentSpace />} />
 <Route path="/agent-validation" element={<AgentValidation />} />
 <Route path="/visiter" element={<VisitRequest />} />
+<Route path="/notifications" element={<Notifications />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -1,3 +1,5 @@
+import PayBox from "./PayBox";
+import Documents from "./Documents";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
@@ -208,10 +210,10 @@ export default function VisitRequest() {
             {active ? (
               <>
                 <span>Temps restant pour finaliser : {reste(fin - maintenant)}</span>
-                <button disabled>Payer (bientôt)</button>
+                <PayBox reservationId={r.id} onDone={charger} />
               </>
             ) : (
-              <span>{r.statut === "payee" ? "Payée." : "Réservation expirée : le bien est de nouveau disponible."}</span>
+              r.statut === "payee" ? <Documents reservationId={r.id} /> : <span>Réservation expirée : le bien est de nouveau disponible.</span>
             )}
           </div>
         );
